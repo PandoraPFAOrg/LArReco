@@ -40,6 +40,28 @@
         <Visualise>false</Visualise>
     </algorithm>
 
+    <!-- DL Hit Classification -->
+    <algorithm type = "LArDLHitTrackShowerId">
+      <TrainingMode>false</TrainingMode>
+      <CaloHitListName>CaloHitListU</CaloHitListName>
+      <VertexListName>NeutrinoVertices3D</VertexListName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+    </algorithm>
+
+    <algorithm type = "LArDLHitTrackShowerId">
+      <TrainingMode>false</TrainingMode>
+      <CaloHitListName>CaloHitListV</CaloHitListName>
+      <VertexListName>NeutrinoVertices3D</VertexListName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+    </algorithm>
+
+    <algorithm type = "LArDLHitTrackShowerId">
+      <TrainingMode>false</TrainingMode>
+      <CaloHitListName>CaloHitListW</CaloHitListName>
+      <VertexListName>NeutrinoVertices3D</VertexListName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+    </algorithm>
+
     <!-- TwoDReconstruction -->
     <algorithm type = "LArClusteringParent">
         <algorithm type = "LArTrackClusterCreation" description = "ClusterFormation"/>
@@ -158,24 +180,14 @@
     </algorithm>
 
     <!-- ThreeDShowerAlgorithms -->
-    <algorithm type = "LArCutPfoCharacterisation">
+    <algorithm type = "LArDLPfoCharacterisation">
         <TrackPfoListName>TrackParticles3D</TrackPfoListName>
         <ShowerPfoListName>ShowerParticles3D</ShowerPfoListName>
-        <UseThreeDInformation>false</UseThreeDInformation>
-        <MaxShowerLengthCut>500.</MaxShowerLengthCut>
-        <VertexDistanceRatioCut>500.</VertexDistanceRatioCut>
+        <UseThreeDInformation>true</UseThreeDInformation>
     </algorithm>
     <algorithm type = "LArListDeletion">
         <PfoListNames>ShowerParticles3D</PfoListNames>
     </algorithm>
-    <algorithm type = "LArCutClusterCharacterisation">
-        <InputClusterListNames>ClustersU ClustersV ClustersW</InputClusterListNames>
-        <OverwriteExistingId>true</OverwriteExistingId>
-        <MaxShowerLengthCut>500.</MaxShowerLengthCut>
-        <VertexDistanceRatioCut>500.</VertexDistanceRatioCut>
-        <PathLengthRatioCut>1.012</PathLengthRatioCut>
-        <ShowerWidthRatioCut>0.2</ShowerWidthRatioCut>
-    </algorithm>  
     <algorithm type = "LArDLMultiViewMatching">
         <ModelEncoderFileName>PandoraNetworkData/PandoraNet_ShowerMatching_DUNEFD_HD_Encoder_v05_09_00.pt</ModelEncoderFileName>
         <ModelAttnFileName>/PandoraNetworkData/PandoraNet_ShowerMatching_DUNEFD_HD_Attn_v05_09_00.pt</ModelAttnFileName>
@@ -417,14 +429,10 @@
     </algorithm>
 
     <!-- ThreeDHitAlgorithms -->
-    <algorithm type = "LArCutPfoCharacterisation">
+    <algorithm type = "LArDLPfoCharacterisation">
         <TrackPfoListName>TrackParticles3D</TrackPfoListName>
         <ShowerPfoListName>ShowerParticles3D</ShowerPfoListName>
-        <PostBranchAddition>true</PostBranchAddition>
-        <UseThreeDInformation>false</UseThreeDInformation>
-        <MaxShowerLengthCut>500.</MaxShowerLengthCut>
-        <VertexDistanceRatioCut>500.</VertexDistanceRatioCut>
-        <DTDLWidthRatioCut>0.08</DTDLWidthRatioCut>
+        <UseThreeDInformation>true</UseThreeDInformation>
     </algorithm>
     <algorithm type = "LArThreeDHitCreation">
         <InputPfoListName>TrackParticles3D</InputPfoListName>
@@ -471,41 +479,10 @@
         <AddHitsAsIsolated>true</AddHitsAsIsolated>
     </algorithm>
 
-    <algorithm type = "LArBdtPfoCharacterisation">
+    <algorithm type = "LArDLPfoCharacterisation">
         <TrackPfoListName>TrackParticles3D</TrackPfoListName>
         <ShowerPfoListName>ShowerParticles3D</ShowerPfoListName>
-        <MCParticleListName>Input</MCParticleListName>
-        <CaloHitListName>CaloHitList2D</CaloHitListName>
         <UseThreeDInformation>true</UseThreeDInformation>
-        <MvaFileName>PandoraMVAData/PandoraBdt_PfoCharacterisation_DUNEFD_HD_v04_06_00.xml</MvaFileName>
-        <MvaName>PreHierarchy</MvaName>
-        <MvaFileNameNoChargeInfo>PandoraMVAData/PandoraBdt_PfoCharacterisation_DUNEFD_HD_v04_06_00.xml</MvaFileNameNoChargeInfo>
-        <MvaNameNoChargeInfo>PreHierarchy_NoChargeInfo</MvaNameNoChargeInfo>
-        <TrainingSetMode>false</TrainingSetMode>
-        <TrainingOutputFileName>training_output</TrainingOutputFileName>
-        <PersistFeatures>true</PersistFeatures>
-        <FeatureTools>
-            <tool type = "LArThreeDLinearFitFeatureTool"/>
-            <tool type = "LArThreeDVertexDistanceFeatureTool"/>
-            <tool type = "LArThreeDPCAFeatureTool"/>
-            <tool type = "LArPfoHierarchyFeatureTool"/>
-            <tool type = "LArThreeDOpeningAngleFeatureTool">
-                <HitFraction>0.2</HitFraction>
-            </tool>
-            <tool type = "LArThreeDChargeFeatureTool"/>
-        </FeatureTools>
-        <FeatureToolsNoChargeInfo>
-            <tool type = "LArThreeDLinearFitFeatureTool"/>
-            <tool type = "LArThreeDVertexDistanceFeatureTool"/>
-            <tool type = "LArThreeDPCAFeatureTool"/>
-            <tool type = "LArPfoHierarchyFeatureTool"/>
-            <tool type = "LArThreeDOpeningAngleFeatureTool">
-                <HitFraction>0.2</HitFraction>
-            </tool>
-        </FeatureToolsNoChargeInfo>
-        <WriteToTree>false</WriteToTree>
-        <OutputTree>tree</OutputTree>
-        <OutputFile>tree.root</OutputFile>
     </algorithm>
 
     <!-- Recursively Repeat MopUpAlgorithms -->
@@ -592,41 +569,10 @@
         <OutputVertexListName>DaughterVertices3D</OutputVertexListName>
     </algorithm>
 
-    <algorithm type = "LArBdtPfoCharacterisation">
+    <algorithm type = "LArDLPfoCharacterisation">
         <TrackPfoListName>TrackParticles3D</TrackPfoListName>
         <ShowerPfoListName>ShowerParticles3D</ShowerPfoListName>
-        <MCParticleListName>Input</MCParticleListName>
-        <CaloHitListName>CaloHitList2D</CaloHitListName>
         <UseThreeDInformation>true</UseThreeDInformation>
-        <MvaFileName>PandoraMVAData/PandoraBdt_PfoCharacterisation_DUNEFD_HD_v04_06_00.xml</MvaFileName>
-        <MvaName>PostHierarchy</MvaName>
-        <MvaFileNameNoChargeInfo>PandoraMVAData/PandoraBdt_PfoCharacterisation_DUNEFD_HD_v04_06_00.xml</MvaFileNameNoChargeInfo>
-        <MvaNameNoChargeInfo>PostHierarchy_NoChargeInfo</MvaNameNoChargeInfo>
-        <TrainingSetMode>false</TrainingSetMode>
-        <TrainingOutputFileName>training_output</TrainingOutputFileName>
-        <PersistFeatures>true</PersistFeatures>
-        <FeatureTools>
-            <tool type = "LArThreeDLinearFitFeatureTool"/>
-            <tool type = "LArThreeDVertexDistanceFeatureTool"/>
-            <tool type = "LArThreeDPCAFeatureTool"/>
-            <tool type = "LArPfoHierarchyFeatureTool"/>
-            <tool type = "LArThreeDOpeningAngleFeatureTool">
-                <HitFraction>0.2</HitFraction>
-            </tool>
-            <tool type = "LArThreeDChargeFeatureTool"/>
-        </FeatureTools>
-        <FeatureToolsNoChargeInfo>
-            <tool type = "LArThreeDLinearFitFeatureTool"/>
-            <tool type = "LArThreeDVertexDistanceFeatureTool"/>
-            <tool type = "LArThreeDPCAFeatureTool"/>
-            <tool type = "LArPfoHierarchyFeatureTool"/>
-            <tool type = "LArThreeDOpeningAngleFeatureTool">
-                <HitFraction>0.2</HitFraction>
-            </tool>
-        </FeatureToolsNoChargeInfo>
-        <WriteToTree>false</WriteToTree>
-        <OutputTree>tree</OutputTree>
-        <OutputFile>tree.root</OutputFile>
     </algorithm>
 
     <algorithm type = "LArShowerHierarchyMopUp">
@@ -647,9 +593,9 @@
     <!-- Output list management -->
     <algorithm type = "LArPostProcessing">
         <PfoListNames>NeutrinoParticles3D TrackParticles3D ShowerParticles3D</PfoListNames>
-        <VertexListNames>NeutrinoVertices3D DaughterVertices3D CandidateVertices3D</VertexListNames>
+        <VertexListNames>NeutrinoVertices3D_Pass1 NeutrinoVertices3D DaughterVertices3D CandidateVertices3D</VertexListNames>
         <ClusterListNames>ClustersU ClustersV ClustersW TrackClusters3D ShowerClusters3D</ClusterListNames>
-        <CaloHitListNames>CaloHitListU CaloHitListV CaloHitListW CaloHitList2D</CaloHitListNames>
+        <CaloHitListNames>CaloHitListU CaloHitListV CaloHitListW CaloHitList2D TrackCaloHits3D ShowerCaloHits3D</CaloHitListNames>
         <CurrentPfoListReplacement>NeutrinoParticles3D</CurrentPfoListReplacement>
     </algorithm>
 </pandora>
