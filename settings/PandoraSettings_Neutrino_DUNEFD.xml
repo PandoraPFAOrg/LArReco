@@ -45,21 +45,21 @@
       <TrainingMode>false</TrainingMode>
       <CaloHitListName>CaloHitListU</CaloHitListName>
       <VertexListName>NeutrinoVertices3D</VertexListName>
-      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD_v05_10_02.pt</ModelFileName>
     </algorithm>
 
     <algorithm type = "LArDLHitTrackShowerId">
       <TrainingMode>false</TrainingMode>
       <CaloHitListName>CaloHitListV</CaloHitListName>
       <VertexListName>NeutrinoVertices3D</VertexListName>
-      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD_v05_10_02.pt</ModelFileName>
     </algorithm>
 
     <algorithm type = "LArDLHitTrackShowerId">
       <TrainingMode>false</TrainingMode>
       <CaloHitListName>CaloHitListW</CaloHitListName>
       <VertexListName>NeutrinoVertices3D</VertexListName>
-      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD.pt</ModelFileName>
+      <ModelFileName>PandoraNetworkData/PandoraNet_HitTrackShower_DUNEFD_HD_v05_10_02.pt</ModelFileName>
     </algorithm>
 
     <!-- TwoDReconstruction -->
